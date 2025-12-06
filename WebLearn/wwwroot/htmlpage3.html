@@ -3,67 +3,296 @@
 <head>
     <meta charset="utf-8" />
     <title></title>
+    <style>
+        body {
+            margin: 0px;
+            padding: 0px;
+            background-color: #0B7DEE;
+            height: 150vh;
+        }
+
+        .clearfix {
+            clear: both
+        }
+
+        .resume-box {
+            width: 800px;
+            height: 1000px;
+            margin: 0 auto;
+            background-color: white;
+        }
+
+        .box-outer {
+            padding: 30px;
+        }
+
+        .box-1 {
+            background-color: #26252d;
+            width: 35%;
+            float: left;
+            height: 1000px;
+        }
+
+        .box-2 {
+            width: 60%;
+            float: left;
+            padding: 20px;
+        }
+
+        .profile {
+            width: 100%;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ceced1;
+            font-family: system-ui;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: #ceced1;
+            font-family: system-ui;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        #progress {
+            background-color: #333;
+            border-radius: 13px;
+            width: 100%;
+            padding: 3px;
+        }
+
+            #progress::after {
+                content: '';
+                display: block;
+                background-color: orange;
+                border-radius: 9px;
+                height: 8px;
+                width: 50%;
+            }
+
+        #progress1 {
+            background-color: #333;
+            border-radius: 13px;
+            width: 100%;
+            padding: 3px;
+        }
+
+            #progress1::after {
+                content: '';
+                display: block;
+                background-color: orange;
+                border-radius: 9px;
+                height: 8px;
+                width: 80%;
+            }
+
+        #progress2 {
+            background-color: #333;
+            border-radius: 13px;
+            width: 100%;
+            padding: 3px;
+        }
+
+            #progress2::after {
+                content: '';
+                display: block;
+                background-color: orange;
+                border-radius: 9px;
+                height: 8px;
+                width: 100%;
+            }
+
+        #progress2 {
+            background-color: #333;
+            border-radius: 13px;
+            width: 100%;
+            padding: 3px;
+        }
+
+            #progress2::after {
+                content: '';
+                display: block;
+                background-color: orange;
+                border-radius: 9px;
+                height: 8px;
+                width: 80%;
+            }
+
+        #progress3 {
+            background-color: #333;
+            border-radius: 13px;
+            width: 100%;
+            padding: 3px;
+        }
+
+            #progress3::after {
+                content: '';
+                display: block;
+                background-color: orange;
+                border-radius: 9px;
+                height: 8px;
+                width: 80%;
+            }
+
+        .intro {
+            text-align: center
+        }
+
+            .intro h1 {
+                font-size: 40px;
+                font-weight: bold;
+                color: #26252d;
+            }
+
+        .hr {
+            height: 15px;
+            border: none;
+            background-color: yellow;
+            margin: -45px 20px;
+        }
+
+        .intro-p {
+            color: #7d7d7d;
+            font-family: system-ui;
+            font-size: 15px;
+            margin-top: 13% !important;
+        }
+
+        .intro p {
+            color: #7d7d7d;
+            font-family: system-ui;
+            font-weight: 400;
+            font-size: 15px;
+            margin-top: -5px;
+        }
+
+        .content-2 {
+            padding-top: 40px;
+        }
+
+        .head {
+            color: #26252d;
+            font-family: system-ui;
+            font-weight: 400;
+            text-transform: uppercase;
+            margin: 0px;
+        }
+
+        .para-1 {
+            font-size: 16px;
+            text-transform: uppercase;
+            color: #26252d;
+            font-weight: 400;
+            margin: 5px 0px;
+            margin-top: 10px;
+        }
+
+        .para-1 {
+            font-size: 14px;
+            text-transform: capitalize;
+            color: #7d7d7d;
+            font-weight: 400;
+            margin: 5px 0px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+    </style>
 </head>
-<style>
-   body{
-        margin:0px;
-        padding0px;
-        background-color:#0B7DEE;
-        height:150vh;
 
-    }
-   .clearfix{clear:both}
-   .resume-box{
-       width:800px;
-       height:1000px;
-       margin:0 auto;
-       background-color:white;
-   }
-   .box-outer{
-       padding:30px;
-
-   }
-   .box-1{
-       background-color:#26252d;
-       width:35%;
-       float:left;
-       height:1000px;
-   }
-   .box-2{
-       width:60%;
-       float:left;
-       padding:20px;
-   }
-   .profile{
-       width:100%;
-   }
-   .content{
-       padding:20px;
-   }
-   h1{
-       color:#ceced1;
-       font-family:system-ui;
-   }
-</style>
 <body>
     <div class="box-outer">
         <div class="resume-box">
             <div class="box-1">
                 <img src="Media/book1.jpg" class="profile" />
-                <h1>關於我</h1>
-                <p>
-                    比如應徵業務時，談開發大客戶的經驗，面試官一定感興趣；也可以多談這個職位所需的能力，例如溝通、抗壓、業務開發能力。此外，由於雙方都是業內人士，善用「行話」，會讓對方感覺熟悉而安心，增加信賴感。
-                    來源：https://www.managertoday.com.tw/articles/view/59800??utm_source=copyshare
-                    ©經理人
-                    <br/><br/>
-                </p>
+                <div class="content">
+                    <h1>關於我</h1>
+                    <p>
+                        比如應徵業務時，談開發大客戶的經驗，面試官一定感興趣；也可以多談這個職位所需的能力，例如溝通、抗壓、業務開發能力。此外，由於雙方都是業內人士，善用「行話」，會讓對方感覺熟悉而安心，增加信賴感。
+                        <br /><br />
+                        ©經理人
+                    </p>
+                    <h1>技能</h1>
+                    <p>程式設計</p>
+                    <div id="progress"></div>
+                    <p>網頁設計</p>
+                    <div id="progress1"></div>
+                    <p>HTML</p>
+                    <div id="progress2"></div>
+                    <p>CSS</p>
+                    <div id="progress3"></div>
+                </div>
+            </div>
+            <div class="box-2">
+                <div class="intro">
+                    <h1>Wu Che</h1>
+                    <hr class="hr" />
+                    <div class="clearfix">
+                        <p class="intro-p">
+                            台南市北區公園路一號7號
+                        </p>
+                        <p>電話: + 06247123457</p>
+                        <p>email : tomail.mail.com</p>
+                    </div>
+                    <div class="content-2">
+                        <h1 class="head">
+                            經歷
+                        </h1>
+                        <p class="para-1">
+                            Ui Designer in xxxx (2018-now)
+                        </p>
+                        <p class="para-2">
+                            比如應徵業務時，談開發大客戶的經驗，面試官一定感興趣；也可以多談這個職位所需的能力，例如溝通、抗壓、業務開發能力。此外，由於雙方都是業內人士，善用「行話」，會讓對方感覺熟悉而安心，增加信賴感。
+                        </p>
+
+                        <p class="para-1">
+                            Java fullStack (2016-2018)
+                        </p>
+                        <p class="para-2">
+                            比如應徵業務時，談開發大客戶的經驗，面試官一定感興趣；也可以多談這個職位所需的能力，例如溝通、抗壓、業務開發能力。此外，由於雙方都是業內人士，善用「行話」，會讓對方感覺熟悉而安心，增加信賴感。
+                        </p>
+
+                        <p class="para-1">
+                            MSSQL in xxxx (2018-now)
+                        </p>
+                        <p class="para-2">
+                            比如應徵業務時，談開發大客戶的經驗，面試官一定感興趣；也可以多談這個職位所需的能力，例如溝通、抗壓、業務開發能力。此外，由於雙方都是業內人士，善用「行話」，會讓對方感覺熟悉而安心，增加信賴感。
+                        </p>
+                    </div>
+                    <div class="content-2">
+                        <h1 class="head">
+                            學歷
+                        </h1>
+                        <p class="para-1">
+                            Ui Designer in xxxx (2018-now)
+                        </p>
+                        <p class="para-2">
+                            比如應徵業務時，談開發大客戶的經驗，面試官一定感興趣；也可以多談這個職位所需的能力，例如溝通、抗壓、業務開發能力。此外，由於雙方都是業內人士，善用「行話」，會讓對方感覺熟悉而安心，增加信賴感。
+                        </p>
+
+                        <p class="para-1">
+                            Java fullStack (2016-2018)
+                        </p>
+                        <p class="para-2">
+                            比如應徵業務時，談開發大客戶的經驗，面試官一定感興趣；也可以多談這個職位所需的能力，例如溝通、抗壓、業務開發能力。此外，由於雙方都是業內人士，善用「行話」，會讓對方感覺熟悉而安心，增加信賴感。
+                        </p>
+
+                    </div>
+                </div>
+
             </div>
 
         </div>
 
     </div>
-   
-        
+
+
 
 
 </body>
