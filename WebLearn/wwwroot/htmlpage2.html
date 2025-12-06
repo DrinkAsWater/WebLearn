@@ -1,0 +1,323 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <title>美化頁面</title>
+
+    <style>
+        /* 全局樣式 */
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef2f7;
+            padding: 40px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #3a7bd5;
+            border-left: 5px solid #3a7bd5;
+            padding-left: 10px;
+        }
+
+        .section {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* 連結 */
+        a {
+            margin-right: 20px;
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+        /* 圖片 */
+        img {
+            margin-right: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+        }
+
+        /* 表單與標籤 */
+        label {
+            font-weight: bold;
+            display: inline-block;
+            min-width: 120px;
+        }
+
+        select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 230px;
+            font-size: 15px;
+        }
+
+        /* Radio / Checkbox */
+        .form-row {
+            margin: 10px 0;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 8px;
+            transform: scale(1.2);
+        }
+
+        /* 列表 */
+        ul {
+            padding-left: 20px;
+        }
+
+            ul li {
+                margin: 6px 0;
+            }
+
+        ol {
+            padding-left: 22px;
+        }
+
+            ol li {
+                margin: 6px 0;
+            }
+
+        dl dt {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        dl dd {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        /* 子標題 */
+        .sub-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        /* fieldset 美化 */
+        .styled-fieldset {
+            border: 2px solid #3a7bd5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+            .styled-fieldset legend {
+                padding: 6px 15px;
+                background: #3a7bd5;
+                color: #fff;
+                border-radius: 5px;
+                font-size: 16px;
+                font-weight: bold;
+            }
+
+        .form-input {
+            margin: 10px 0;
+        }
+
+            .form-input label {
+                display: inline-block;
+                width: 120px;
+            }
+
+            .form-input input {
+                padding: 8px 12px;
+                border-radius: 6px;
+                border: 1px solid #bbb;
+                width: 220px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            }
+
+        /* 提交按鈕 */
+        .submit-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #3a7bd5;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+            .submit-btn:hover {
+                background: #2f69b7;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- 連結區 -->
+    <div class="section">
+        <h2>連結 Links</h2>
+        <a href="https://www.pcschool.com.tw/">巨匠電腦</a>
+        <a href="https://www.pcschool.com.tw/" target="_blank">巨匠電腦（另開視窗）</a>
+        <a href="https://www.pcschool.com.tw/" target="_self">巨匠電腦（同一頁）</a>
+        <a href="/SemanticDemo.html" target="_self">SemanticDemo</a>
+        <a href="mailto:contact@contoso.com">Email: contact@contoso.com</a>
+    </div>
+
+    <!-- 圖片區 -->
+    <div class="section">
+        <h2>圖片 Images</h2>
+        <img src="Media/book1.jpg" alt="mybook" width="200">
+        <img src="https://www.pcschool.com.tw/activity/111/OMO/images/tirtle_01.png"
+             alt="巨匠電腦" width="200">
+    </div>
+
+    <!-- 下拉選單區 -->
+    <div class="section">
+        <h2>下拉選單</h2>
+
+        <div class="sub-title">單選</div>
+        <label>Select :</label>
+        <select>
+            <option value="1">Windows Phone</option>
+            <option value="2" selected>iPhone</option>
+            <option value="3">Android</option>
+        </select>
+
+        <div class="sub-title" style="margin-top:25px;">多選</div>
+        <label>Select :</label>
+        <select multiple size="3">
+            <option>Windows Phone</option>
+            <option>iPhone</option>
+            <option>Android</option>
+        </select>
+
+        <div class="sub-title" style="margin-top:25px;">群組 OptGroup</div>
+        <label>Select :</label>
+        <select>
+            <optgroup label="Phone">
+                <option>Windows Phone</option>
+                <option selected>iPhone</option>
+                <option>Android</option>
+            </optgroup>
+            <optgroup label="Pad">
+                <option>iPad</option>
+                <option>Android</option>
+            </optgroup>
+        </select>
+    </div>
+
+    <!-- Radio / Checkbox -->
+    <div class="section">
+        <h2>單選 Radio</h2>
+        <div class="form-row">
+            <input type="radio" name="gender1" value="M">
+            <label>Mr</label>
+            <input type="radio" name="gender1" value="F">
+            <label>Mrs.</label>
+        </div>
+
+        <div class="form-row">
+            <input type="radio" name="gender2" value="M" checked>
+            <label>Mr</label>
+            <input type="radio" name="gender2" value="F">
+            <label>Mrs.</label>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>複選 Checkbox</h2>
+        <div class="form-row">
+            <input type="checkbox" name="color" value="black">
+            <label>黑色</label>
+        </div>
+        <div class="form-row">
+            <input type="checkbox" name="color" value="red">
+            <label>紅色</label>
+        </div>
+        <div class="form-row">
+            <input type="checkbox" name="color" value="green">
+            <label>綠色</label>
+        </div>
+    </div>
+
+    <!-- 列表區 -->
+    <div class="section">
+        <h2>無序清單（ul）</h2>
+        <ul>
+            <li>C#</li>
+            <li>HTML 5</li>
+            <li>ASP.NET MVC</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>有序清單（ol）</h2>
+        <ol>
+            <li>C#</li>
+            <li>HTML 5</li>
+            <li>ASP.NET MVC</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>定義清單（dl）</h2>
+        <dl>
+            <dt>.NET</dt>
+            <dd>- .NET Core</dd>
+            <dd>- .NET Framework</dd>
+
+            <dt>Web</dt>
+            <dd>- HTML 5</dd>
+            <dd>- CSS</dd>
+            <dd>- JavaScript</dd>
+        </dl>
+    </div>
+
+    <!-- 最後區塊：資訊 + 表單 -->
+    <div class="section">
+        <h2>資訊區塊 & 表單</h2>
+
+        <fieldset class="styled-fieldset">
+            <legend>Your Information</legend>
+            <ol>
+                <li>C#</li>
+                <li>HTML 5</li>
+                <li>ASP.NET MVC</li>
+            </ol>
+            <div style="margin-top: 10px;">
+                <a href="mailto:service@pcschool.com">service@pcschool.com</a>
+            </div>
+        </fieldset>
+
+        <form>
+            <fieldset class="styled-fieldset">
+                <legend>Personal</legend>
+
+                <div class="form-input">
+                    <label>User Name:</label>
+                    <input type="text">
+                </div>
+
+                <div class="form-input">
+                    <label>Email:</label>
+                    <input type="email">
+                </div>
+
+                <input class="submit-btn" type="submit" value="Submit">
+            </fieldset>
+        </form>
+    </div>
+
+</body>
+</html>

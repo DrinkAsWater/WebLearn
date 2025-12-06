@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no,user-scalable=0">
+    <title>HTML CLASS</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #eef3ff;
+            font-family: "Segoe UI", Microsoft JhengHei, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 380px;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 5px solid #3366ff;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3366ff;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+            color: #1f3f8f;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+            .form-group input {
+                width: 100%;
+                padding: 8px 10px;
+                margin-top: 6px;
+                border: 1px solid #7da2ff;
+                border-radius: 6px;
+                outline: none;
+                transition: 0.2s;
+            }
+
+                .form-group input:focus {
+                    border-color: #3366ff;
+                    box-shadow: 0 0 5px rgba(51,102,255,0.3);
+                }
+
+        .inline-inputs {
+            display: flex;
+            gap: 10px;
+        }
+
+            .inline-inputs input {
+                flex: 1;
+            }
+
+        input[type="submit"] {
+            width: 100%;
+            background: #3366ff;
+            color: white;
+            border: none;
+            padding: 12px 0;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.25s;
+            margin-top: 10px;
+        }
+
+            input[type="submit"]:hover {
+                background: #1f4ed8;
+            }
+
+        .text-card {
+            width: 600px;
+            background: white;
+            padding: 20px 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+            border-left: 5px solid #22a7f0;
+        }
+
+            .text-card textarea {
+                width: 100%;
+                height: 240px;
+                border: 1px solid #9cc7ff;
+                border-radius: 8px;
+                padding: 10px;
+                outline: none;
+                resize: vertical;
+                background: #f8fbff;
+                font-size: 14px;
+                line-height: 1.5;
+            }
+
+                .text-card textarea:focus {
+                    border-color: #1a73e8;
+                    box-shadow: 0 0 8px rgba(26,115,232,0.25);
+                }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="title">安安</div>
+
+        <form action="#" method="post">
+
+            <div class="form-group">
+                顏色
+                <input type="color">
+            </div>
+
+            <div class="form-group">
+                日期
+                <input type="date">
+            </div>
+
+            <div class="form-group">
+                日期時間
+                <input type="datetime-local">
+            </div>
+
+            <div class="form-group">
+                Email
+                <div class="inline-inputs">
+                    <input type="email">
+                    <input type="email" placeholder="xxx@xxxx.xxx.xx">
+                </div>
+            </div>
+
+            <div class="form-group">
+                月份
+                <input type="month">
+            </div>
+
+            <div class="form-group">
+                號碼
+                <div class="inline-inputs">
+                    <input type="number">
+                    <input type="number" step="10">
+                    <input type="number" max="9" min="1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                範圍
+                <input type="range">
+            </div>
+
+            <div class="form-group">
+                搜尋
+                <input type="search">
+            </div>
+
+            <div class="form-group">
+                電話
+                <div class="inline-inputs">
+                    <input type="tel" dir="rtl">
+                    <input type="tel" dir="ltr">
+                </div>
+            </div>
+
+            <div class="form-group">
+                時間
+                <input type="time">
+            </div>
+
+            <div class="form-group">
+                網址 (必填)
+                <input type="url" required>
+            </div>
+
+            <div class="form-group">
+                week (readonly)
+                <input type="week" readonly>
+            </div>
+
+            <div class="form-group">
+                限制輸入 (0–9)
+                <input type="text" pattern="[0-9]" title="請輸入0-9的數字">
+            </div>
+
+            <input type="submit" value="確認">
+        </form>
+    </div>
+
+    <div class="text-card">
+        <textarea name="Message">ASP.NET Core MVC 是以 ASP.NET Core 路由為建置基礎且功能強⼤的 URL 對應元件，可讓您建置具有可理解且可搜尋之 URL 的應⽤程式。
+
+(MVC) 架構模式可將應⽤程式分成模型、檢視和控制器，達到 Separation of Concerns (關注點分離)。使用者請求先由控制器處理，再透過模型取得資料，最後由檢視呈現。</textarea>
+    </div>
+
+</body>
+</html>
