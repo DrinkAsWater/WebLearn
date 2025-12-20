@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8" />
+    <title>Web Storage Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, "微軟正黑體", sans-serif;
+            background-color: #f5f6fa;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .row {
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            width: 250px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-right: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+        }
+
+            button:hover {
+                background-color: #2980b9;
+            }
+
+        .danger {
+            background-color: #e74c3c;
+        }
+
+            .danger:hover {
+                background-color: #c0392b;
+            }
+    </style>
+</head>
+
+<body>
+
+    <h2>Web Storage 範例</h2>
+
+    <div class="card">
+        <strong>sessionStorage</strong><br />
+        使用 key / value 方式存取資料<br />
+        瀏覽器視窗或分頁（tab）關閉後資料會消失
+    </div>
+
+    <div class="card">
+        <strong>localStorage（永久性）</strong><br />
+        使用 key / value 方式存取資料
+    </div>
+
+    <div class="card">
+        <div class="row">
+            Input：
+            <input type="text" id="inputarea" />
+        </div>
+
+        <div class="row">
+            Output：
+            <input type="text" id="outputarea" readonly />
+        </div>
+
+        <div class="row">
+            <button onclick="SaveToStorage()">儲存至 local / session</button>
+            <button onclick="LoadFromLocalStorage()">從 localStorage 載入</button>
+            <button onclick="LoadFromSessionStorage()">從 sessionStorage 載入</button>
+            <button class="danger" onclick="ClearLocalStorage()">清除 localStorage</button>
+        </div>
+    </div>
+
+    <script>
+        function SaveToStorage() {
+            var inputarea = document.getElementById("inputarea").value;
+            localStorage.setItem("mydata", inputarea);
+            sessionStorage.setItem("mydata", inputarea);
+            alert("資料已儲存！");
+        }
+
+        function LoadFromLocalStorage() {
+            document.getElementById("outputarea").value =
+                localStorage.getItem("mydata") || "";
+        }
+
+        function LoadFromSessionStorage() {
+            document.getElementById("outputarea").value =
+                sessionStorage.getItem("mydata") || "";
+        }
+
+        function ClearLocalStorage() {
+            localStorage.clear();
+            alert("localStorage 已清除！");
+        }
+    </script>
+
+</body>
+</html>

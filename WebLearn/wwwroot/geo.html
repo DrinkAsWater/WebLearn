@@ -1,44 +1,109 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 <head>
     <meta charset="utf-8" />
-    <title></title>
+    <title>取得目前位置</title>
+
+    <style>
+        body {
+            font-family: Arial, "微軟正黑體", sans-serif;
+            background: linear-gradient(135deg, #74b9ff, #a29bfe);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #2d3436;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #0984e3;
+            color: white;
+            transition: 0.3s;
+        }
+
+            button:hover {
+                background: #0652dd;
+                transform: scale(1.05);
+            }
+
+        p {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #2d3436;
+            word-break: break-word;
+        }
+
+        .error {
+            color: #d63031;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
-    <div>
-       <h1>取得位置</h1>
-        <button id="getlocation" onclick="getlocation()">getlocation</button>
-        <p id="showlocation"></p>
+
+    <div class="card">
+        <h1>取得目前位置</h1>
+        <button onclick="getlocation()">取得位置</button>
+        <p id="showlocation">尚未取得位置</p>
     </div>
+
     <script>
         function getlocation() {
+            if (!navigator.geolocation) {
+                document.getElementById("showlocation").innerHTML =
+                    "<span class='error'>瀏覽器不支援定位功能</span>";
+                return;
+            }
             navigator.geolocation.getCurrentPosition(showlocation, showerror);
         }
+
         function showlocation(position) {
             var p = document.getElementById("showlocation");
-            p.innerHTML = "緯度:" + position.coords.latitude + " / "
-                + "經度:" + position.coords.longitude;
+            p.innerHTML =
+                "📍 緯度：" + position.coords.latitude + "<br>" +
+                "📍 經度：" + position.coords.longitude;
         }
+
         function showerror(error) {
             var p = document.getElementById("showlocation");
+            p.className = "error";
+
             switch (error.code) {
                 case error.PERMISSION_DENIED:
-                    p.innerHTML = "使⽤者拒絕"
+                    p.innerHTML = "使用者拒絕存取定位";
                     break;
                 case error.POSITION_UNAVAILABLE:
-                    p.innerHTML = "位置⽬前無法使⽤"
+                    p.innerHTML = "目前無法取得位置";
                     break;
                 case error.TIMEOUT:
-                    p.innerHTML = "逾時"
+                    p.innerHTML = "定位請求逾時";
                     break;
-                case error.UNKNOWN_ERROR:
-                    p.innerHTML = "未知的錯誤"
+                default:
+                    p.innerHTML = "發生未知錯誤";
                     break;
             }
         }
-
-
     </script>
-</body>
 
+</body>
 </html>
