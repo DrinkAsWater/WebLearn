@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <title>jQuery Text & HTML Demo</title>
+    <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* ===== 整體背景 ===== */
+        body {
+            font-family: "Noto Sans", Arial, sans-serif;
+            background: #f5f7fa;
+            padding: 30px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d35400;
+            margin-bottom: 30px;
+        }
+
+        /* ===== 卡片 ===== */
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-left: 6px solid #f7c948;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            max-width: 520px;
+            margin: 0 auto 24px auto;
+        }
+
+            .card h2 {
+                margin-top: 0;
+                font-size: 18px;
+                color: #f39c12;
+            }
+
+        /* ===== 顯示區 ===== */
+        #mydiv {
+            font-size: 18px;
+            margin: 12px 0 20px;
+            padding: 12px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* ===== 按鈕 ===== */
+        button {
+            padding: 10px 18px;
+            margin: 6px 4px;
+            border: none;
+            border-radius: 4px;
+            background-color: #f7c948;
+            color: #333;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            button:hover:not(:disabled) {
+                background-color: #e0b32d;
+            }
+
+            button:disabled {
+                background: #ccc;
+                cursor: not-allowed;
+            }
+
+        .redbtn {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+
+            .redbtn:hover {
+                background-color: #c0392b;
+            }
+
+        /* ===== 表單 ===== */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+            input[type="text"]:focus {
+                outline: none;
+                border-color: #2ecc71;
+                box-shadow: 0 0 0 2px rgba(46,204,113,0.2);
+            }
+
+        .greenborder {
+            border-color: #2ecc71 !important;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .btn-group {
+            margin-top: 10px;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>jQuery Text 與 HTML 範例</h1>
+
+    <!-- ===== 展示區 ===== -->
+    <div class="card">
+        <h2>📌 text() 與 html() 差異</h2>
+        <div id="mydiv">HTML<b>CSS</b>JavaScript</div>
+        <button id="btn1">Show Text</button>
+        <button id="btn2">Show HTML</button>
+        <div class="note">
+            text() 只取文字內容，html() 會包含標籤
+        </div>
+    </div>
+
+    <!-- ===== 表單示範 ===== -->
+    <div class="card">
+        <h2>✏️ 表單互動示範</h2>
+
+        <div class="form-group">
+            <label for="acct">Account</label>
+            <input type="text" id="acct">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="text" id="email">
+        </div>
+
+        <div class="btn-group">
+            <button id="save" disabled>Save</button>
+            <button id="cannel" class="redbtn">Cancel</button>
+        </div>
+
+        <div class="note">
+            兩個欄位都有值時，Save 按鈕才會啟用
+        </div>
+    </div>
+
+    <script>
+        // ===== 焦點效果 =====
+        $("#acct").focus(function () {
+            $(this).addClass("greenborder");
+        }).blur(function () {
+            $(this).removeClass("greenborder");
+        });
+
+        $("#email").focus(function () {
+            $(this).addClass("greenborder");
+        }).blur(function () {
+            $(this).removeClass("greenborder");
+
+            if ($.trim($('#email').val()) !== '' &&
+                $.trim($('#acct').val()) !== '') {
+                $("#save").prop("disabled", false);
+            }
+        });
+
+        // ===== text / html =====
+        $("#btn1").click(function () {
+            alert($("#mydiv").text());
+        });
+
+        $("#btn2").click(function () {
+            alert($("#mydiv").html());
+        });
+    </script>
+
+</body>
+</html>
