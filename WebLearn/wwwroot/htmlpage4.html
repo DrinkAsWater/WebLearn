@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+        .gallery{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:flex-start;
+        }
+        .gallery-item{
+            margin:5px;
+            border:1px solid #ccc;
+            width:180px;
+        }
+        .gallery-item:hover{
+            border: 1px solid #777;
+        }
+        .gallery-item img {
+            width:100%;
+            height:auto;
+        }
+            .gallery-item .desc {
+                padding: 15px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="gallery">
+
+        <div class="gallery-item">
+            <a target="_blank" href="img_5terre.jpg">
+                <img src="Media/book1.jpg" alt="Cinque Terre" width="180" >
+            </a>
+            <div class="desc">Cinque Terre</div>
+        </div>
+
+        <div class="gallery-item">
+            <a target="_blank" href="img_forest.jpg">
+                <img src="Media/book2.jpg" alt="Cinque Terre" width="180">
+            </a>
+            <div class="desc">Green Forest</div>
+        </div>
+
+        <div class="gallery-item">
+            <a target="_blank" href="img_lights.jpg">
+                <img src="Media/book1.jpg" alt="Cinque Terre" width="180">
+            </a>
+            <div class="desc">Northern Lights</div>
+        </div>
+
+        <div class="gallery-item">
+            <a target="_blank" href="img_mountains.jpg">
+                <img src="Media/book1.jpg" alt="Cinque Terre" width="180">
+            </a>
+            <div class="desc">Mountains</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
