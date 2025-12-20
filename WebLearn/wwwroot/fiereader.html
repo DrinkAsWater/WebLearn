@@ -2,36 +2,52 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="utf-8">
-    <title>File Reader Demo</title>
+    <title>File Reader 教學筆記</title>
     <style>
+        /* ===== 整體風格 ===== */
         body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fa;
+            font-family: "Noto Sans", Arial, sans-serif;
+            background: #fff8e7; /* 紙張色 */
+            color: #333;
             padding: 20px;
+            line-height: 1.6;
         }
 
         h1 {
             text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #d35400;
         }
 
+        h2 {
+            color: #f7c948;
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            color: #e67e22;
+            margin-bottom: 8px;
+        }
+
+        /* ===== 區塊 ===== */
         .section {
             background: #fff;
+            border-left: 6px solid #f7c948;
             padding: 16px;
             margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
-            .section h2 {
-                font-size: 18px;
-                margin-bottom: 10px;
-            }
-
+        /* ===== 按鈕 / input ===== */
         input[type="file"] {
             margin-top: 8px;
+            cursor: pointer;
         }
 
-        #filecontent {
+        /* ===== 預覽 / 輸出框 ===== */
+        #filecontent, #previewContent, #showlist {
             white-space: pre-wrap;
             background: #f0f0f0;
             padding: 10px;
@@ -39,87 +55,172 @@
             margin-top: 10px;
         }
 
-        ul {
-            padding-left: 20px;
-        }
-
         img {
             margin-top: 10px;
             border: 1px solid #ddd;
             border-radius: 4px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ===== 程式碼框 ===== */
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        /* ===== 小提示 ===== */
+        .tip {
+            background: #fff4c2;
+            padding: 8px 12px;
+            border-left: 4px solid #f7c948;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
         }
     </style>
 </head>
-
 <body>
-    <h1>File Reader</h1>
 
+    <h1>File Reader 教學筆記</h1>
+
+    <!-- ===== 章節1: 單檔文字讀取 ===== -->
     <div class="section">
-        <h2>Read Text File</h2>
+        <h2>章節 1：讀取單個文字檔</h2>
+        <ol>
+            <li>點擊「選擇檔案」按鈕</li>
+            <li>系統會顯示檔案內容到下方區塊</li>
+        </ol>
+        <div class="tip">💡 文字檔可以直接預覽，其他格式會顯示「不支援」</div>
         <input type="file" id="fileinput" onchange="handleFiles()">
-        <p id="filecontent"></p>
+        <div id="filecontent"></div>
+
+        <pre><code>
+// JavaScript 讀取文字檔
+const file = fileinput.files[0];
+const reader = new FileReader();
+reader.onload = () => {
+    console.log(reader.result);
+};
+reader.readAsText(file);
+    </code></pre>
     </div>
 
+    <!-- ===== 章節2: 多檔檔案資訊 ===== -->
     <div class="section">
-        <h2>Multiple Files</h2>
+        <h2>章節 2：多檔檔案顯示</h2>
+        <ol>
+            <li>點擊「選擇多個檔案」按鈕</li>
+            <li>顯示每個檔案的名稱、大小、修改日期</li>
+        </ol>
         <input type="file" id="myfiles" multiple onchange="handleFileSelect()">
         <div id="showlist"></div>
+
+        <pre><code>
+// JavaScript 顯示多檔資訊
+for (let f of myfiles.files) {
+    console.log(f.name, f.size, f.lastModifiedDate);
+}
+    </code></pre>
     </div>
 
+    <!-- ===== 章節3: 圖片預覽 ===== -->
     <div class="section">
-        <h2>Image Preview</h2>
+        <h2>章節 3：圖片預覽</h2>
+        <ol>
+            <li>選擇圖片檔</li>
+            <li>下方會即時顯示圖片</li>
+        </ol>
         <input type="file" id="myimg" accept="image/*" onchange="imgPreview()"><br>
         <img id="imgview" style="width:180px;height:auto">
+
+        <pre><code>
+// JavaScript 圖片預覽
+const reader = new FileReader();
+reader.onload = () => imgview.src = reader.result;
+reader.readAsDataURL(file);
+    </code></pre>
     </div>
 
+    <!-- ===== 章節4: 檔案上傳 ===== -->
     <div class="section">
-        <h2>File Upload (Binary)</h2>
+        <h2>章節 4：檔案上傳 (Binary)</h2>
+        <ol>
+            <li>選擇檔案</li>
+            <li>轉成 ArrayBuffer 並上傳到伺服器</li>
+        </ol>
         <input type="file" id="fileupload" onchange="fileupload()">
+
+        <pre><code>
+// JavaScript 檔案上傳
+const reader = new FileReader();
+reader.onload = () => uploadToServer(reader.result);
+reader.readAsArrayBuffer(file);
+    </code></pre>
+    </div>
+
+    <!-- ===== 章節5: 通用預覽 ===== -->
+    <div class="section">
+        <h2>章節 5：通用檔案預覽</h2>
+        <ol>
+            <li>可選擇文字或圖片檔</li>
+            <li>文字檔顯示內容，圖片檔顯示圖片</li>
+        </ol>
+        <input type="file" id="previewFile" onchange="generalPreview()">
+        <div id="previewContent"></div>
+
+        <pre><code>
+// JavaScript 通用預覽
+if(file.type.startsWith("image/")) { ... }
+else if(file.type.startsWith("text/")) { ... }
+    </code></pre>
     </div>
 
     <script>
+        // ===== 單檔文字 =====
         function handleFiles() {
             const file = fileinput.files[0];
             const filetype = /text.*/;
-
             if (file && file.type.match(filetype)) {
                 const reader = new FileReader();
-                reader.onload = () => {
-                    filecontent.innerText = reader.result;
-                };
+                reader.onload = () => filecontent.innerText = reader.result;
                 reader.readAsText(file);
             } else {
                 filecontent.innerText = "File type not supported!";
             }
         }
 
+        // ===== 多檔顯示 =====
         function handleFileSelect() {
             showlist.innerHTML = "<ul>";
             for (let f of myfiles.files) {
-                showlist.innerHTML += `
-                        <li>
-                            <strong>${f.name}</strong>
-                            (${f.size} bytes, modified ${f.lastModifiedDate.toLocaleDateString()})
-                        </li>`;
+                showlist.innerHTML += `<li><strong>${f.name}</strong> (${f.size} bytes, modified ${f.lastModifiedDate.toLocaleDateString()})</li>`;
             }
             showlist.innerHTML += "</ul>";
         }
 
+        // ===== 圖片預覽 =====
         function imgPreview() {
             const file = myimg.files[0];
             const reader = new FileReader();
-            reader.onload = () => {
-                imgview.src = reader.result;
-            };
+            reader.onload = () => imgview.src = reader.result;
             reader.readAsDataURL(file);
         }
 
+        // ===== 檔案上傳 =====
         function fileupload() {
             const file = fileupload.files[0];
             const reader = new FileReader();
-            reader.onload = () => {
-                uploadToServer(reader.result);
-            };
+            reader.onload = () => uploadToServer(reader.result);
             reader.readAsArrayBuffer(file);
         }
 
@@ -129,23 +230,33 @@
             xhr.overrideMimeType("application/octet-stream");
             xhr.send(binary);
         }
-        function uploadToServer(binary) {
-            var xhr = new XMLHttpRequest();
-            xhr.open("POST", "you url");
-            xhr.overrideMimeType("application/octet-stream");
-            if (xhr.sendAsBinary) {
-                xhr.sendAsBinary(binary);
+
+        // ===== 通用預覽 =====
+        function generalPreview() {
+            const file = previewFile.files[0];
+            const preview = document.getElementById("previewContent");
+            preview.innerHTML = "";
+            if (!file) return;
+
+            if (file.type.startsWith("image/")) {
+                const img = document.createElement("img");
+                const reader = new FileReader();
+                reader.onload = () => img.src = reader.result;
+                reader.readAsDataURL(file);
+                preview.appendChild(img);
+            } else if (file.type.startsWith("text/")) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const pre = document.createElement("pre");
+                    pre.innerText = reader.result;
+                    preview.appendChild(pre);
+                };
+                reader.readAsText(file);
             } else {
-                xhr.send(binary);
+                preview.innerText = "Preview not supported for this file type.";
             }
-            xhr.onreadystatechange = function (e) {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200) {
-                        // 成功 
-                    }
-                }
-            }
-        } 
+        }
     </script>
+
 </body>
 </html>
